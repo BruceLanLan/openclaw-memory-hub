@@ -18,8 +18,6 @@ from .config import MemoryHubConfig, get_config
 
 logger = logging.getLogger(__name__)
 
-MIN_CONTEXT_LENGTH = 50
-
 
 def extract_from_context(
     context: str,
@@ -35,8 +33,9 @@ def extract_from_context(
     """
     config = config or get_config()
     context = (context or "").strip()
+    min_len = getattr(config, "min_context_length", 50)
 
-    if len(context) < MIN_CONTEXT_LENGTH:
+    if len(context) < min_len:
         logger.debug("[ContextExtractor] 上下文过短，熔断，不提取")
         return {
             "timestamp": datetime.now(timezone.utc).isoformat(),

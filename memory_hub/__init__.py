@@ -4,15 +4,26 @@
 
 from .config import MemoryHubConfig, get_config
 from .context_extractor import extract_from_context
-from .decision_writer import write_decision
-from .checkpoint import run_checkpoint
+from .decision_writer import write_decision, create_decision
+from .checkpoint import (
+    run_checkpoint,
+    append_task_queue_today,
+    mark_task_done,
+    get_status,
+    get_context_for_agent,
+)
 
 __all__ = [
     "MemoryHubConfig",
     "get_config",
     "extract_from_context",
     "write_decision",
+    "create_decision",
     "run_checkpoint",
+    "append_task_queue_today",
+    "mark_task_done",
+    "get_status",
+    "get_context_for_agent",
 ]
 
 __version__ = "0.1.0"

@@ -24,15 +24,27 @@ class MemoryHubConfig:
         self.task_queue_file = self.workspace / "TASK_QUEUE.md"
         self.decisions_dir = self.workspace / "life" / "decisions"
         self.memory_log_dir = self.workspace / "memory"
+        self.archives_dir = self.workspace / "life" / "archives"
+        self.index_file = self.workspace / "MEMORY_INDEX.md"
+        self.index_max_lines = int(os.getenv("MEMORY_INDEX_MAX_LINES", "80"))
+        self.context_max_chars = int(os.getenv("MEMORY_CONTEXT_MAX_CHARS", "2500"))
         self.openclaw_bin = os.getenv("OPENCLAW_BIN", "openclaw")
         self.openclaw_session = os.getenv("OPENCLAW_SESSION_ID", "main")
         self.extract_timeout = int(os.getenv("MEMORY_EXTRACT_TIMEOUT", "30"))
+        # 熔断与条数：可通过环境变量调优
+        self.min_context_length = int(os.getenv("MEMORY_MIN_CONTEXT_LENGTH", "50"))
+        self.max_recent_lines = int(os.getenv("MEMORY_MAX_RECENT_LINES", "200"))
+        self.max_decisions_per_checkpoint = int(os.getenv("MEMORY_MAX_DECISIONS_PER_CHECKPOINT", "50"))
+        # 三层记忆：MEMORY.md 超过阈值时归档到 life/archives/（参考 ClawIntelligentMemory）
+        self.max_memory_chars = int(os.getenv("MEMORY_MAX_CHARS", "8000"))
+        self.max_memory_sections = int(os.getenv("MEMORY_MAX_SECTIONS", "30"))
 
     def ensure_dirs(self) -> None:
         """确保工作目录存在"""
         self.workspace.mkdir(parents=True, exist_ok=True)
         self.decisions_dir.mkdir(parents=True, exist_ok=True)
         self.memory_log_dir.mkdir(parents=True, exist_ok=True)
+        self.archives_dir.mkdir(parents=True, exist_ok=True)
 
 
 def get_config(workspace: str | Path | None = None) -> MemoryHubConfig:
