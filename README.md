@@ -22,7 +22,7 @@
 - 可选：安装 [OpenClaw](https://github.com/open-claw/openclaw) 以使用 Agent 做智能抽取；不装则自动走本地规则兜底。
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/openclaw-memory-hub.git
+git clone https://github.com/BruceLanLan/openclaw-memory-hub.git
 cd openclaw-memory-hub
 # 可选：在虚拟环境中以可编辑方式安装，便于在其他项目里 import
 # python3 -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate

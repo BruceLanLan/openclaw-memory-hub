@@ -26,8 +26,8 @@ classifiers = [
 dev = ["pytest>=7", "ruff>=0.1"]
 
 [project.urls]
-Repository = "https://github.com/YOUR_USERNAME/openclaw-memory-hub"
-Documentation = "https://github.com/YOUR_USERNAME/openclaw-memory-hub#readme"
+Repository = "https://github.com/BruceLanLan/openclaw-memory-hub"
+Documentation = "https://github.com/BruceLanLan/openclaw-memory-hub#readme"
 
 [tool.setuptools.packages.find]
 where = ["."]
