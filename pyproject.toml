@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclaw-memory-hub"
+version = "0.1.0"
+description = "OpenClaw 智能记忆中枢 - 灵魂层记忆闭环，决策/MEMORY/TASK_QUEUE，数据为空熔断"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "OpenClaw Memory Hub" }]
+keywords = ["openclaw", "memory", "agent", "minimax", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.1"]
+
+[project.urls]
+Repository = "https://github.com/YOUR_USERNAME/openclaw-memory-hub"
+Documentation = "https://github.com/YOUR_USERNAME/openclaw-memory-hub#readme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["memory_hub"]
